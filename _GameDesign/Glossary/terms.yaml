@@ -1,0 +1,273 @@
+# 武林專案 - 遊戲詞彙表
+# 
+# 用途：
+# - 統一團隊術語
+# - AI 備忘錄（隨時可讀取理解專案）
+# - 未來翻譯準備
+#
+# 格式說明：
+# - 中文術語為 key
+# - en: 英文翻譯
+# - description: 說明
+# - related_systems: 相關的程式系統
+# - affects: 影響的資料/UI
+
+version: "1.0"
+last_updated: "2026-02-03"
+
+# ============================================================
+# 世界觀核心
+# ============================================================
+
+world:
+  蒼龍塔:
+    en: Azure Dragon Tower
+    description: |
+      不是建築，是一條由秩序、傳聞、律法、暴力拼裝的「龍」。
+      靠「命名」呼吸。
+      人們表面叫它白塔、天衡塔、鎮世樓。
+    aliases: [白塔, 天衡塔, 鎮世樓]
+    
+  九似:
+    en: Nine Semblances
+    description: |
+      蒼龍塔的九個器官，各司其職。
+      分為認知層、流通層、執行層。
+    members: [兔眼, 牛耳, 鷹爪, 鹿角, 蛇身, 魚鱗, 蜃腹, 虎掌, 駝頭]
+    
+  失語者:
+    en: The Voiceless / Silenced One
+    description: |
+      被剝奪說話能力的人。
+      無法立誓、自證、作證、反駁。
+      在這個世界等於被逐出法律與社會。
+    related_systems: [PlayerIdentity, DialogueSystem]
+    
+  蒼鳥:
+    en: Azure Bird
+    description: |
+      蒼龍塔給「斷了責任鏈卻仍具威脅」的人的標籤。
+      既是地下互助網絡的通行證，也是官方恐懼標籤。
+      雙面性：救贖與獵巫。
+    related_systems: [ReputationSystem, FactionSystem]
+    
+  蒼鳥語:
+    en: Bird Tongue / Azure Cipher
+    description: |
+      失語者的替聲之法。
+      形式：節奏、音高、刻痕。
+      功能：暗號對接、無聲呼援、無聲誓約、規避監控。
+    related_systems: [DialogueSystem]
+
+# ============================================================
+# 九似詳細
+# ============================================================
+
+nine_semblances:
+  兔眼:
+    en: Rabbit Eye
+    layer: 認知層
+    function: 看
+    description: 暗探、稽查、耳目與驗證，專門把人從人群裡挑出來
+    
+  牛耳:
+    en: Ox Ear
+    layer: 認知層
+    function: 宣告
+    description: 把一句話變成法律，把一個傳聞變成判決
+    shadow_branch: 噤聲
+    
+  鷹爪:
+    en: Eagle Claw
+    layer: 執行層
+    function: 抓
+    description: 抓捕、抹名、清剿、滅證，讓你消失在路上
+    
+  鹿角:
+    en: Deer Horn
+    layer: 認知層
+    function: 正統
+    description: 門派譜牒、武評、禮法與資格，決定誰「配被尊敬」
+    
+  蛇身:
+    en: Serpent Body
+    layer: 流通層
+    function: 流通
+    description: 關口、路引、走線、黑市與偷渡
+    
+  魚鱗:
+    en: Fish Scale
+    layer: 流通層
+    function: 規章
+    description: 城門、票證、稅與保甲，讓每一道關都有人負責
+    
+  蜃腹:
+    en: Mirage Belly
+    layer: 執行層
+    function: 供養
+    description: 糧倉、施粥、災荒配給——以救濟養出服從
+    
+  虎掌:
+    en: Tiger Paw
+    layer: 執行層
+    function: 鎮壓
+    description: 軍隊、禁武、巡夜，讓不服的人先學會低頭
+    
+  駝頭:
+    en: Camel Head
+    layer: 流通層
+    function: 外援
+    description: 邊境商路與異邦協議，把外面的資源引進來
+
+  噤聲:
+    en: Silencing Division
+    layer: 牛耳暗部
+    function: 無血處決
+    description: |
+      表面：防假冒、防煽動、保公信力
+      實際：封喉的針孔、啞掉的證人、用不流血的方式把人從故事裡抹掉
+
+# ============================================================
+# 戰鬥維度
+# ============================================================
+
+combat_dimensions:
+  地:
+    en: Ground
+    description: 地面戰鬥層，基礎移動與攻擊，一開始就有
+    related_systems: [PlayerMovement, CombatLayerTracker]
+    
+  躍:
+    en: Leap
+    description: 跳躍中的戰鬥層，需要輕功解鎖
+    related_systems: [LaunchController, CombatLayerTracker]
+    
+  翔:
+    en: Soar
+    description: 滯空/飛行層，主要用於探索，需要高等級輕功
+    related_systems: [CombatLayerTracker, ExplorationSystem]
+
+# ============================================================
+# 戰鬥術語
+# ============================================================
+
+combat_terms:
+  真氣:
+    en: Zhen Qi / True Energy
+    description: 戰鬥中的消耗資源，用招消耗，自動恢復
+    affects: [CombatResource, SkillCost]
+    
+  內力:
+    en: Inner Power
+    description: |
+      由心法決定的上限值。
+      決定能裝備多少武功和輕功。
+    affects: [EquipmentLimit]
+    
+  心法:
+    en: Heart Method / Internal Art
+    description: |
+      核心裝備，同時只能裝一個。
+      決定內力上限和被動效果。
+    affects: [InnerPowerLimit, PassiveEffects]
+    
+  武功:
+    en: Martial Art / Combat Skill
+    description: |
+      攻擊技能，最多裝備 4 個（1234 槽位）。
+      每個武功有內力需求。
+    affects: [CombatSkills, LeftClick, RightClick]
+    
+  輕功:
+    en: Lightness Skill / Movement Art
+    description: |
+      移動技能，獨立槽位，同時只能裝一個。
+      決定 Shift 效果和探索能力。
+      也是武功的一種，消耗內力上限。
+    affects: [MovementAbility, ExplorationAbility]
+    
+  失衡值:
+    en: Stagger
+    description: 累積到滿會觸發特殊狀態（擊飛/暈眩/破防）
+    affects: [CharacterStats.stagger, StaggerBarUI]
+    
+  馬步:
+    en: Stance
+    description: 降低被擊飛的機率
+    affects: [CharacterStats.stance]
+
+# ============================================================
+# 武器類別
+# ============================================================
+
+weapon_categories:
+  拳:
+    en: Fist
+    base_range: 1.5
+    
+  刀:
+    en: Blade
+    base_range: 2.0
+    
+  劍:
+    en: Sword
+    base_range: 2.2
+    
+  槍:
+    en: Spear
+    base_range: 3.0
+    
+  暗器:
+    en: Hidden Weapon
+    base_range: 5.0
+
+# ============================================================
+# 名聲系統
+# ============================================================
+
+reputation_terms:
+  稱號:
+    en: Title
+    description: |
+      玩家獲得的名號。
+      來源：NPC 賦予、行動獲得、傳聞累積、自己宣稱。
+      可以失去，可以組合產生新效果。
+    related_systems: [TitleSystem, ReputationSystem]
+    
+  傳聞:
+    en: Rumor
+    description: |
+      玩家行動產生的口碑。
+      累積到一定程度會變成稱號。
+      可能被蒼龍塔扭曲。
+    related_systems: [RumorSystem, ReputationSystem]
+    
+  武林排名:
+    en: Martial World Ranking
+    description: |
+      武林中的實力排名。
+      有固定席位（如東邪西毒）。
+      玩家可以取代現任者。
+    related_systems: [RankingSystem]
+
+# ============================================================
+# 劇情系統
+# ============================================================
+
+narrative_terms:
+  屠龍三路:
+    en: Three Paths of Dragon Slaying
+    description: |
+      三種結局哲學：
+      1. 成為人：找回本名，重新被承認
+      2. 成為類別：承認蒼鳥之名，借恐懼活下去
+      3. 成為空名：拒絕所有命名框架，拆掉龍的語言
+    related_systems: [EndingSystem]
+    
+  責任鏈:
+    en: Chain of Responsibility
+    description: |
+      這個世界的法律核心概念。
+      有人能替你背後果，有人敢替你作保。
+      失語者失去責任鏈，等於被逐出社會。
+    related_systems: [LegalSystem, IdentitySystem]

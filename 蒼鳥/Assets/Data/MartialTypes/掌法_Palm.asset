@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 576e95e6f95b667499255610bb58df61, type: 3}
+  m_Name: "\u638C\u6CD5_Palm"
+  m_EditorClassIdentifier: Assembly-CSharp::MartialTypeSO
+  category: 2
+  displayName: "\u638C\u6CD5"
+  description: "\u5167\u529B\u8F38\u51FA\uFF0C\u55AE\u767C\u91CD\u64CA"
+  range: 10
+  speed: 12
+  damage: 20
+  efficiency: 15
+  antiAir: 10
+  control: 8
+  guardBreak: 15
+  combo: 10
+  requiresWeapon: 0
+  martialType: 0
+  hasAmmo: 0
+  maxAmmo: 0
+  requiresCharge: 0
