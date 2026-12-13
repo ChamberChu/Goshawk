@@ -73,3 +73,9 @@ Thumbs.db
 *.plastic
 *.private
 ignore.conf
+
+# 蒼鳥：Unity Visual Scripting 在編輯器內重建的節點索引
+/蒼鳥/Assets/Unity.VisualScripting.Generated.meta
+/蒼鳥/Assets/Unity.VisualScripting.Generated/VisualScripting.Flow.meta
+/蒼鳥/Assets/Unity.VisualScripting.Generated/VisualScripting.Flow/UnitOptions.db
+/蒼鳥/Assets/Unity.VisualScripting.Generated/VisualScripting.Flow/UnitOptions.db.meta
